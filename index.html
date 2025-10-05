@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <title>TO-DO - Mini PWA</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div>
+      <div style="font-weight:700">TO-DO</div>
+    </div>
+  </header>
+<div class="card"><form id="form" class="row"><input id="task" class="input" placeholder="Nueva tarea"><button class="btn" type="submit">Agregar</button></form><ul id="tasks" class="list"></ul></div>
+</main>
+<script src="app.js"></script>
+<script>
+  if('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/serviceworker.js')
+      .then(r => console.log('SW registrado en: ', r.scope))
+      .catch(err => console.log('Error SW: ', err))
+    }
+    </script>
+</body>
+</html>
